@@ -2,6 +2,7 @@
 An offline-first mathematical engine for low-resource clinical environments.
 
 ##📋 *Project Overview*
+
 HealthSync is a non-invasive, "read-only" middle layer system designed to be layered on legacy Hospital Information Management Systems (HIMS). It transforms static patient data into a dynamic, real-time priority dashboard using a Weighted Deviation Model.
 The system is specifically engineered for "infrastructure-sparse" environments, addressing critical failure points like network instability and power outages ("Lights Out") common in Ghanaian polyclinics.
 
