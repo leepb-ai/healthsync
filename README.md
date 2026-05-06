@@ -13,9 +13,8 @@ $$Priority Score = [(\text{Vital Points}) + (\text{Vulnerability Points})] \time
 
 2. Binary-Over-JSON Transmission
 To combat low-bandwidth conditions (2G/EDGE), HealthSync utilizes binary formats like Protocol Buffers or MessagePack.  
-
 -Efficiency: Reduces data packet size by up to 80%.  
--Reliability: Ensures the system remains functional even when the network is crawling.
+-Reliability: Ensures the system remains functional even when the network    is crawling.
 
 3. "Zero-Network" Fail-safe: QR Code Sync
 If the central network fails, the system generates a QR code containing the binary-encoded triage data. A doctor can scan this code to instantly receive the patient's intelligence without needing a server.
