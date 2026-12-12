@@ -1,47 +1,53 @@
-# HealthSync: The intelligent Triage Overlay
-An offline-first mathematical engine for low-resource clinical environments.
+# HealthSync: Triage Overlay Concept
 
-##📋 *Project Overview*
+HealthSync is an early concept for an offline-first, read-only triage-support
+layer intended for low-connectivity clinical environments.
 
-HealthSync is a non-invasive, "read-only" middle layer system designed to be layered on legacy Hospital Information Management Systems (HIMS). It transforms static patient data into a dynamic, real-time priority dashboard using a Weighted Deviation Model.
-The system is specifically engineered for "infrastructure-sparse" environments, addressing critical failure points like network instability and power outages ("Lights Out") common in Ghanaian polyclinics.
+> **Project status:** this repository contains a concept document, not a
+> working application. The scoring rules, clinical assumptions, integrations,
+> offline transport, and performance claims described here are proposals; they
+> have not been implemented or clinically validated. This project is not for
+> patient-care decisions.
 
-##🛠️ **Core Engineering Principles**
+## Problem and direction
 
-1. The Mathematical Pivot: Weighted Sum Logic
-BY moving away from standard Cosine Similarity (which measures the "angle" of illness) to a magnitude-aware model.
-$$Priority Score = [(\text{Vital Points}) + (\text{Vulnerability Points})] \times (\text{Multiplier})$$
+The concept explores how a separate interface could help staff review
+structured observations without writing to a hospital information system.
+Connectivity constraints motivate local-first workflows and careful,
+store-and-forward synchronization. Any integration would need to respect
+existing clinical systems and data-governance requirements.
 
-2. Binary-Over-JSON Transmission
-To combat low-bandwidth conditions (2G/EDGE), HealthSync utilizes binary formats like Protocol Buffers or MessagePack.  
--Efficiency: Reduces data packet size by up to 80%.  
--Reliability: Ensures the system remains functional even when the network    is crawling.
+## Proposed workflow
 
-3. "Zero-Network" Fail-safe: QR Code Sync
-If the central network fails, the system generates a QR code containing the binary-encoded triage data. A doctor can scan this code to instantly receive the patient's intelligence without needing a server.
+```mermaid
+flowchart LR
+    Source["Authorized clinical data source"]
+    Review["Local review and triage-support interface"]
+    Queue["Protected local queue"]
+    Sync["Approved secure sync"]
+    Staff["Qualified clinical staff"]
+    Source -->|"Read-only, subject to approval"| Review
+    Review --> Queue
+    Queue -->|"When connectivity is available"| Sync
+    Review --> Staff
+```
 
-4. Non-Invasive "Read-Only" Architecture
-The system "listens" to the data input stream of official databases (like LHIMS/DHIMS) without writing to them.  
--Security: Reduces legal liability and data integrity risks.  
--Historical AI: Pulls past patient records to "bump" priority if vitals show a declining trend over multiple visits.
+This diagram describes a design direction only; these components are not
+implemented in this repository.
 
-##🔬 *Clinical Parameters & Multipliers*
+## Ideas under exploration
 
-### **Objective Vital Core**
-Heart Rate (Pulse): Measures circulatory stress.
-Systolic BP: Essential for identifying shock. 
-Respiratory Rate: The most sensitive indicator of a "crashing" patient.  Oxygen Saturation (SpO2): Critical for respiratory distress. 
-Temperature: Vital for identifying sepsis or malaria.  
+- Combine objective observations with explicit red-flag review.
+- Make prioritization explainable and keep human judgment central.
+- Design for intermittent connectivity without silently losing records.
+- Investigate compact data formats only if measurements demonstrate a real
+  benefit.
 
-*Subjective "Red Flag" Multipliers*
-Certain diagnostic factors act as instant multipliers ($2.0\times$ to $3.0\times$), pushing patients immediately to the Red Zone:  
--Airway Obstruction
--Active Convulsions
--Severe Trauma
--Uncontrolled Bleeding
+No score thresholds, clinical recommendations, or data-transfer claims in this
+repository should be treated as validated.
 
-*Vulnerability & Resource Buffers*
--Age Factor: Infants ($<1$) and Elderly ($>65$) receive a mathematical "bump".
--Wait-Time Decay: To prevent neglect, $0.5$ points are added to the score for every 30 minutes spent in the queue. 
+## Related repositories
 
-## 📂 *Repository Structure*
+- [HealthSync triage overlay](https://github.com/leepb-ai/intelligent-triage-overlay)
+- [HealthSync research questionnaire](https://github.com/leepb-ai/healthsync-research)
+- [HealthComm learning project](https://github.com/leepb-ai/MIT-Transfer-Project-2026)
